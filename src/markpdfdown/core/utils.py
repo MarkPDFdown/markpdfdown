@@ -20,11 +20,9 @@ def remove_markdown_wrap(text: str, language: str = "markdown") -> str:
     if not text:
         return text
 
-    # Pattern to match markdown code blocks
-    pattern = rf"```{re.escape(language)}\s*\n?(.*?)\n?```"
-
-    # Try to find and extract content from code block
-    match = re.search(pattern, text, re.DOTALL | re.IGNORECASE)
+    # Only unwrap a whole response. A page can contain its own fenced examples.
+    pattern = rf"```{re.escape(language)}\s*(.*)```"
+    match = re.fullmatch(pattern, text.strip(), re.DOTALL | re.IGNORECASE)
     if match:
         return match.group(1).strip()
 

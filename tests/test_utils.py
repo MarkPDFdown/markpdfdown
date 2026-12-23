@@ -53,8 +53,11 @@ class TestRemoveMarkdownWrap:
         """Test with nested code blocks"""
         text = "```markdown\nSome text\n```python\ncode\n```\nMore text\n```"
         result = remove_markdown_wrap(text)
-        # Should extract the outer markdown block content
-        assert "Some text" in result
+        assert result == "Some text\n```python\ncode\n```\nMore text"
+
+    def test_markdown_example_inside_page(self):
+        text = "Introduction\n```markdown\n# Example\n```\nSummary"
+        assert remove_markdown_wrap(text) == text
 
 
 class TestDetectFileType:
